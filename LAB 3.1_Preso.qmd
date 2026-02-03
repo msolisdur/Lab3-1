@@ -1,0 +1,70 @@
+---
+title: "DAT 4313 - LAB 3.1"
+subtitle: "Credit Amount and Loan Duration by Housing Status"
+author: "Maria Solis"
+format:
+  revealjs:
+    slide-number: true
+---
+
+```{r setup, echo=FALSE, message=FALSE, warning=FALSE}
+library(datasetsICR)
+library(scales)
+library(tidyverse)
+library(tools)
+
+data(german)
+Data <- german
+
+names(Data) <- str_to_title(names(Data))
+
+Data <- Data %>%
+  mutate(Housing = fct_infreq(Housing))
+
+theme_set(
+  theme_minimal(base_size = 14) +
+    theme(
+      panel.background = element_rect(fill = "grey99"),
+      panel.grid.minor = element_blank(),
+      axis.title.x = element_text(size = 14),
+      axis.title.y = element_text(size = 14),
+      axis.text.x  = element_text(size = 14),
+      axis.text.y  = element_text(size = 14),
+      legend.title = element_text(size = 14),
+      legend.text  = element_text(size = 14),
+      legend.key.size = unit(1.2, "lines"),
+      plot.title.position = "plot"))
+```
+
+
+## Final Visualization
+```{r, echo=FALSE}
+ggplot(
+  Data,
+  aes(
+    x = `Credit Amount`,
+    y = Duration,
+    color = fct_relabel(Housing, str_to_title))) +
+  geom_point(alpha = 0.3, size = 1.5) +
+  geom_smooth(se = FALSE) +
+  scale_x_log10(labels = label_number(big.mark = ",")) +
+  labs(
+    title = "Credit Amount and Loan Duration by Housing Status",
+    subtitle = "The overall relationship between credit amount (loan value) and duration of repayment is positive across housing categories",
+    x = "Credit Amount (DM, log base 10)",
+    y = "Duration (Months)",
+    color = "Housing",
+    caption = "Source: datasetsICR(german)")
+```
+
+## Key Insights
+- Positively skew obscures possible relationship, log transformation required
+- Positive relationship between amount (value of loan) and duration of repayment (post log transformation)
+- Higher loan values associated with longer repayment length across housing status
+- Direction and strength not significantly affected by housing status 
+
+## References
+
+- Giordani, P., Ferraro, M. B., & Martella, F. (2020). *German credit dataset*. https://cran.r-project.org/web/packages/datasetsICR/datasetsICR.pdf
+- Healy, K. (2018). *Data visualization: A practical introduction*. Princeton University Press.
+- AI assistance provided by OpenAI’s ChatGPT (GPT-5.2) for code generation, debugging, and formatting clarification.

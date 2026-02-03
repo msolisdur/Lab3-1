@@ -1,0 +1,7 @@
+.table-caption, caption {
+  caption-side: top !important;
+  text-align: center !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;  
+  margin-bottom: 10px !important;}
